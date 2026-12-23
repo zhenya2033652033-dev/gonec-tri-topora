@@ -1,23 +1,29 @@
+
 name: CI Дозорного Гонца
 
 on:
   push:
-    branches: ["**"]
+    branches:
+      - "**"
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Получить исходный код
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Установить Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - run: pip install -r requirements.txt
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
 
-      - run: pytest -v
+      - name: Запустить тесты
+        run: pytest -v
 
       - name: Составить донесение о проверке
         run: echo "Проверка пройдена: $(date)" > report.txt
